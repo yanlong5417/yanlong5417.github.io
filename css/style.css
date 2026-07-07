@@ -670,10 +670,7 @@ img { max-width: 100%; display: block; }
     margin-bottom: 4px;
 }
 
-.edu-degree {
-    font-size: 13px;
-    color: var(--color-text-muted);
-}
+
 
 /* --- Honors ---- */
 .honors-grid {
