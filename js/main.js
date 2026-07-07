@@ -1,5 +1,5 @@
-﻿// ==========================================
-// 棰滈緳 路 涓汉浣滃搧缃戠珯
+// ==========================================
+// 颜龙 · 个人作品网站
 // Interactions
 // ==========================================
 
@@ -124,48 +124,4 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // --- WeChat QR upload ---
-    const wechatPlaceholder = document.getElementById('wechatPlaceholder');
-    if (wechatPlaceholder) {
-        wechatPlaceholder.addEventListener('click', () => {
-            const input = document.createElement('input');
-            input.type = 'file';
-            input.accept = 'image/*';
-            input.onchange = (e) => {
-                const file = e.target.files[0];
-                if (file) {
-                    const reader = new FileReader();
-                    reader.onload = (ev) => {
-                        wechatPlaceholder.innerHTML = '<img src="' + ev.target.result + '" alt="微信二维码" style="width:100%;height:100%;object-fit:contain;border-radius:14px;">';
-                        wechatPlaceholder.style.border = 'none';
-                        wechatPlaceholder.style.cursor = 'default';
-                    };
-                    reader.readAsDataURL(file);
-                }
-            };
-            input.click();
-        });
-    }
-
-    // --- Contact form handler ---
-    const contactForm = document.getElementById('contactForm');
-    if (contactForm) {
-        contactForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            const btn = this.querySelector('.form-submit');
-            const originalText = btn.textContent;
-            btn.textContent = '发送中...';
-            btn.disabled = true;
-
-            setTimeout(() => {
-                btn.textContent = '\u2713 已发送';
-                btn.style.background = '#22c55e';
-                setTimeout(() => {
-                    btn.textContent = originalText;
-                    btn.style.background = '';
-                    btn.disabled = false;
-                    this.reset();
-                }, 2000);
-            }, 1000);
-        });
-    }});
+});
